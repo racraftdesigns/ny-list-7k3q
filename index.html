@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Новогодний список покупок</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Новый год"><meta name="theme-color" content="#8e1550">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0913);--ink:light-dark(#2b0a1a,#fbeaf1);--soft:light-dark(#745262,#c9a3b4);--line:light-dark(#ecd9e1,#4a2436);--beet:light-dark(#8e1550,#a81d61);--beett:light-dark(#8e1550,#ff9cc6);--car:light-dark(#f59331,#f0932f);--cart:light-dark(#9a4a00,#ffb870);--tint:light-dark(#fbeef4,#2e1020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Onest,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:22px;margin-bottom:14px}h3{margin:0;font-size:17px}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.w{max-width:1100px;margin:auto;padding:0 max(16px,4vw)}section{padding:30px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--beet);color:#fff;padding:26px 0}
+header .w{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:end}
+h1{font-size:clamp(25px,5.4vw,46px)}#sum{margin-top:12px;font-size:17px}
+.cake{border-radius:26px 26px 6px 6px;overflow:hidden;color:#3a1020;font-size:13px;font-weight:500}
+.cake div{padding:5px 14px}
+@media(max-width:560px){header .w{grid-template-columns:1fr}.cake{border-radius:20px 20px 5px 5px}.cake div{padding:2px 14px}}
+</style>
+<header><div class="w"><div><h1>Новогодний список покупок</h1><p id="sum" aria-live="polite"></p></div>
+<div class="cake" aria-hidden="true"><div style="background:#d23a80;color:#fff">свёкла</div><div style="background:#fff6e4">майонез</div><div style="background:#f59331">морковь</div><div style="background:#f6e3a6">картошка</div><div style="background:#f3eef2">лук с уксусом</div><div style="background:#b9c3cc">селёдка</div></div></div></header>
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:680px){.two{grid-template-columns:1fr}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-radius:12px;font-weight:700;font-size:18px}
+.me .top{background:var(--beet);color:#fff}.mom .top{background:var(--car);color:#331500}
+.two h3{margin:18px 0 2px}ul{list-style:none;margin:0;padding:0}
+.it{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--line)}
+.tick{flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:10px 0;min-height:52px}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--beett);display:grid;place-items:center}
+.mom .box{border-color:var(--cart)}
+[aria-pressed=true] .box{background:var(--beet);border-color:var(--beet)}.mom [aria-pressed=true] .box{background:var(--car);border-color:var(--car)}
+[aria-pressed=true] .box::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tick b{font-weight:500}.done b{text-decoration:line-through;color:var(--soft)}
+small{display:block;font-size:14px;color:var(--soft)}small.new{color:var(--cart);font-weight:500}
+.mini{flex:none;min-height:44px;min-width:44px;background:none;border:0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{color:var(--soft);padding:10px 0}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+form input{flex:1 1 180px}form input,form select{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px}
+.btn{min-height:46px;border:0;border-radius:12px;background:var(--beet);color:#fff;font-weight:500;padding:0 18px}
+.alt{background:var(--tint);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}#msg{color:var(--soft);font-size:14px}
+#txt{width:100%;min-height:180px;margin-top:10px;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px}
+</style>
+<main><section><div class="w">
+<div class="two"><div class="me" id="me"></div><div class="mom" id="mom"></div></div>
+<form id="add"><input id="nm" aria-label="Что добавить" placeholder="Добавить продукт" maxlength="80" autocomplete="off"><select id="wh" aria-label="Кто купит"><option value="me">куплю я</option><option value="mom">купит мама</option></select><button class="btn">Добавить</button></form>
+<div class="acts"><button class="btn alt" id="copy">Скопировать список текстом</button><button class="btn alt" id="undo" hidden>Отменить удаление</button><span id="msg" role="status"></span></div>
+<textarea id="txt" hidden readonly aria-label="Список текстом"></textarea>
+</div></section>
+<style>
+.tint{background:var(--tint)}
+.dish{padding:16px 0;border-bottom:1px solid var(--line)}.dish:last-child{border:0}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.dh span{flex:none;font-size:14px;color:var(--soft)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:8px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--beet)}
+.need{font-size:15px;margin-top:4px}.need b{font-weight:700}.dish small{margin-top:6px}
+</style>
+<section class="tint"><div class="w"><h2>Меню: чего не хватает</h2><div id="menu"></div></div></section>
+<style>.idea{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.idea>div:first-child{flex:1 1 230px}.idea .btn{min-height:44px;padding:0 14px;font-size:15px}.idea div+div{display:flex;gap:8px}</style>
+<section><div class="w"><h2>Что ещё можно добавить</h2><p style="color:var(--soft)">Этого в переписке не было, это предложения. Нажми, кто купит, и продукт появится в списке.</p><div id="ideas"></div></div></section>
+<style>#days{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 28px}#days .box{border-color:var(--beett)}#days h3{border-bottom:3px solid var(--car);padding-bottom:6px}</style>
+<section class="tint"><div class="w"><h2>План по дням</h2><div id="days"></div></div></section></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// n - название, q - пояснение, w - кто, d - куплено, x - не обсуждали, i - предложение
+const BASE=[
+{id:'beet',n:'Свёкла',q:'3 средние, на шубу',w:'me'},
+{id:'carrot',n:'Морковь',q:'5 штук, на шубу и оливье',w:'me'},
+{id:'potato',n:'Картошка',q:'2–2,5 кг: салаты и запечь',w:'me'},
+{id:'onion',n:'Лук',q:'3 штуки',w:'me'},
+{id:'green',n:'Лук зелёный',q:'1 пучок, на оливье',w:'me'},
+{id:'cuc',n:'Свежие огурцы',q:'2–3 штуки',w:'me'},
+{id:'salad',n:'Листья салата',q:'под лосось, брать ближе к 31-му',w:'me'},
+{id:'eggs',n:'Яйца',q:'10 штук, на оливье',w:'me',x:1},
+{id:'vin',n:'Уксус',q:'для шубы',w:'me',x:1},
+{id:'herring',n:'Селёдка в масле',q:'3 пачки по 240 г',w:'mom',d:1},
+{id:'mayo',n:'Майонез',w:'mom',d:1},
+{id:'peas',n:'Горошек',w:'mom',d:1},
+{id:'pick',n:'Огурцы маринованные',w:'mom',d:1},
+{id:'chick',n:'Куриная грудинка',q:'на оливье и крученики',w:'mom',d:1},
+{id:'fish',n:'Лосось',q:'купить и засолить 28-го, вернуть маме деньги',w:'mom'},
+{id:'kruch',n:'Всё остальное на крученики',q:'мама сказала, что купит сама',w:'mom'},
+{id:'cheese',n:'Творожный сыр',q:'начинка для рулетиков из лосося',i:1},
+{id:'lemon',n:'Лимон и укроп',q:'к лососю и картошке',i:1},
+{id:'mayo2',n:'Ещё одна пачка майонеза',q:'он идёт и в шубу, и в оливье',i:1},
+{id:'garlic',n:'Чеснок и специи',q:'к картошке в аэрогриле, если дома нет',i:1},
+{id:'bread',n:'Хлеб или багет',q:'к селёдке и лососю',i:1},
+{id:'drink',n:'Шампанское, сок, вода',q:'напитки вы не обсуждали',i:1},
+{id:'mand',n:'Мандарины',q:'1–1,5 кг',i:1},
+{id:'sweet',n:'Торт или что-то к чаю',q:'духовка сломана, проще купить готовое',i:1},
+{id:'plate',n:'Сырная тарелка и оливки',q:'закуска без готовки',i:1}];
+const DISH=[
+['Шуба',['herring','mayo','beet','carrot','potato','onion','vin'],'Собираем 30-го, чтобы пропиталась.'],
+['Оливье',['chick','peas','pick','mayo','potato','carrot','cuc','green','eggs'],'Замешать днём 31-го.'],
+['Салат с рулетиками из лосося',['fish','salad','cheese','lemon'],'Перед покупкой спросите, можно ли эту рыбу есть сырой или была ли она заморожена: домашняя засолка паразитов надёжно не убивает.'],
+['Крученики',['chick','kruch'],'Мама, скорее всего, запечёт у себя.'],
+['Запечённая картошка',['potato','garlic'],'Духовка сломана, готовить в аэрогриле.']];
+const DAYS=[
+['Понедельник, 28',[['t1','Мама: купить и засолить рыбу'],['t2','Я: заказать аэрогриль на Alza, вечером']]],
+['Вторник, 29',[['t3','Я: купить овощи'],['t4','Я: вечером сварить свёклу, морковь и картошку на салаты']]],
+['Среда, 30',[['t5','Выбрать блюдо под шубу'],['t6','Мама приезжает, вместе собрать шубу'],['t7','Проверить, что осталось в списке: 31-го магазины могут работать полдня']]],
+['Четверг, 31',[['t8','Утром: свежие листья салата'],['t9','Днём: сварить яйца, замешать оливье'],['t10','Рулетики из лосося на листья салата'],['t11','Мама: крученики'],['t12','Картошка в аэрогриль перед столом']]]];
+let S={},db=null,last=null;const pend={},chain={};
+const KEY='ny-list';try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const all=()=>{const l=BASE.map(b=>({...b,...(S[b.id]||{})}));for(const k in S)if(k[0]==='x'&&S[k].n)l.push({id:k,...S[k]});return l.filter(i=>!i.gone)};
+const active=()=>all().filter(i=>i.w);
+function row(i){const o=i.w==='me'?'маме':'мне';return `<li class="it ${i.d?'done':''}"><button class="tick" data-a="tick" data-i="${esc(i.id)}" aria-pressed="${!!i.d}"><span class="box"></span><span><b>${esc(i.n)}</b>${i.q?`<small>${esc(i.q)}</small>`:''}${i.x&&!i.d?'<small class="new">не было в переписке, проверь дома</small>':''}</span></button>${i.d?'':`<button class="mini" data-a="swap" data-i="${esc(i.id)}" aria-label="Передать ${o}: ${esc(i.n)}">${o}</button>`}<button class="mini" data-a="del" data-i="${esc(i.id)}" aria-label="Убрать: ${esc(i.n)}">убрать</button></li>`}
+function col(w,name){const l=active().filter(i=>i.w===w),t=l.filter(i=>!i.d),d=l.filter(i=>i.d);
+$(w).innerHTML=`<div class="top"><span>${name}</span><span>${d.length} из ${l.length}</span></div><h3>${w==='me'?'Мне надо купить':'Мама ещё купит'}</h3><ul>${t.map(row).join('')||'<li class="empty">Всё куплено.</li>'}</ul><h3>${w==='me'?'Я уже купила':'Мама уже купила'}</h3><ul>${d.map(row).join('')||'<li class="empty">Пока пусто. Отметь галочкой, и продукт переедет сюда.</li>'}</ul>`}
+function render(){const f=document.activeElement,fk=f&&f.dataset&&f.dataset.i?[f.dataset.a,f.dataset.i]:null;
+col('me','Я');col('mom','Мама');
+const a=active(),m=Object.fromEntries(all().map(i=>[i.id,i])),done=a.filter(i=>i.d).length;
+$('sum').textContent=`Куплено ${done} из ${a.length}. Осталось: мне ${a.filter(i=>!i.d&&i.w==='me').length}, маме ${a.filter(i=>!i.d&&i.w==='mom').length}.`;
+$('menu').innerHTML=DISH.map(([n,ids,note])=>{const l=ids.map(k=>m[k]).filter(i=>i&&i.w),h=l.filter(i=>i.d),g=w=>l.filter(i=>!i.d&&i.w===w).map(i=>esc(i.n.toLowerCase())).join(', '),x=g('me'),y=g('mom');
+return `<div class="dish"><div class="dh"><h3>${n}</h3><span>${h.length} из ${l.length} есть</span></div><div class="bar"><i style="width:${l.length?h.length/l.length*100:0}%"></i></div>${h.length?`<p class="need"><b>Есть:</b> ${h.map(i=>esc(i.n.toLowerCase())).join(', ')}</p>`:''}${x?`<p class="need"><b>Купить мне:</b> ${x}</p>`:''}${y?`<p class="need"><b>Купит мама:</b> ${y}</p>`:''}<small>${note}</small></div>`}).join('');
+$('ideas').innerHTML=BASE.filter(b=>b.i&&(!m[b.id]||!m[b.id].w)).map(b=>`<div class="idea"><div><b>${b.n}</b><small>${b.q}</small></div><div><button class="btn" data-a="me" data-i="${b.id}">Куплю я</button><button class="btn alt" style="background:var(--car);color:#331500" data-a="mom" data-i="${b.id}">Мама</button></div></div>`).join('')||'<p class="empty">Все предложения уже в списке.</p>';
+$('days').innerHTML=DAYS.map(([d,t])=>`<div><h3>${d}</h3><ul>${t.map(([id,n])=>{const k=!!(S[id]&&S[id].d);return `<li class="it ${k?'done':''}"><button class="tick" data-a="task" data-i="${id}" aria-pressed="${k}"><span class="box"></span><b>${n}</b></button></li>`}).join('')}</ul></div>`).join('');
+$('undo').hidden=!last;
+if(fk){const e=document.querySelector(`[data-a="${fk[0]}"][data-i="${CSS.escape(fk[1])}"]`);if(e)e.focus({preventScroll:true})}}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function save(id,p){S[id]={...(S[id]||{}),...p};local();render();if(!db)return;
+pend[id]=(pend[id]||0)+1;const v={...S[id]};
+chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc('items/'+id).set(v)).then(()=>{$('msg').textContent=''},()=>{$('msg').textContent='Не удалось сохранить в общий список. Проверь интернет и отметь ещё раз.'}).then(()=>{pend[id]--})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.i,a=b.dataset.a,i=all().find(z=>z.id===id);
+if(a==='task')return save(id,{d:!(S[id]&&S[id].d)});if(!i)return;
+if(a==='tick')save(id,{d:!i.d});
+if(a==='swap')save(id,{w:i.w==='me'?'mom':'me'});
+if(a==='me'||a==='mom')save(id,{w:a,d:false});
+if(a==='del'){last={id,w:i.w};save(id,i.i?{w:''}:{gone:true})}});
+$('undo').onclick=()=>{const l=last;last=null;if(l)save(l.id,{gone:false,w:l.w})};
+$('add').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(!n)return $('nm').focus();save('x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{n,w:$('wh').value,d:false});$('nm').value=''};
+$('copy').onclick=async()=>{const a=active(),g=(t,w,d)=>{const l=a.filter(i=>i.w===w&&!!i.d===d);return l.length?t+':\n'+l.map(i=>(d?'✓ ':'– ')+i.n+(i.q&&!d?' ('+i.q+')':'')).join('\n'):''};
+const t=[g('Купить мне','me',false),g('Купить маме','mom',false),g('Я уже купила','me',true),g('Мама уже купила','mom',true)].filter(Boolean).join('\n\n');
+try{await navigator.clipboard.writeText(t);$('msg').textContent='Скопировано, можно вставить в Telegram.'}catch(e){$('txt').hidden=false;$('txt').value=t;$('txt').select();$('msg').textContent='Выдели и скопируй текст ниже.'}};
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
